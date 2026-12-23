@@ -24,18 +24,16 @@ The corresponding live labels use the `factory:` prefix, for example
 
 ---
 
-## Example entry (delete this)
-
-## FQ-142: Expired tokens return 500 instead of 401
+## FQ-1: Add a persistent light and dark theme toggle
 - disposition: ready-to-implement
-- source: https://github.com/owner/repo/issues/142
-- last_triaged: 2026-08-16
-- repro: confirmed
-- files_expected: src/auth/verify.ts, src/auth/verify.test.ts
-- load_bearing: true
-- gate_level: deep
-- done_when: `verify.test.ts` has a case for an expired token asserting a 401 response, it fails on `main`, and it passes after the change
+- source: https://github.com/yoelge/factory-demo/issues/1
+- last_triaged: 2026-12-23
+- repro: not-attempted (feature request; no theme code exists in `app/`, `components/`, or `lib/`)
+- files_expected: app/layout.tsx, app/globals.css, components/theme-toggle.tsx, lib/theme.ts, lib/theme.test.ts
+- load_bearing: false
+- gate_level: full
+- done_when: a new `lib/theme.test.ts` fails without the change and passes with it, covering (a) no stored or an invalid value resolves to the system preference, (b) a stored light/dark choice overrides the system preference, and (c) an explicit choice is persisted; `gates.sh full` reports `FACTORY_GATES` status=GREEN; and manual checks at 375px and 1440px confirm the header control is keyboard operable with an accessible name and visible focus, both navigation links remain usable, and a reload shows no flash of the wrong theme
 - confidence: high
-- notes: `src/auth/**` is load-bearing, so this cannot be auto-implemented despite being simple. Route through factory-spec or implement with a forced human read.
+- notes: Vitest runs in the `node` environment and only includes `*.test.ts`, so keep resolution and persistence in a plain `lib/theme.ts` with injected storage. Adding jsdom or a theme package would touch load-bearing `package.json` and must stop the run. `app/globals.css` also has hard-coded colors that need checking in dark mode, not only the `:root` variables.
 
 ---
